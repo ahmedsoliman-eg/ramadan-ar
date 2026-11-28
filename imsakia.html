@@ -1,0 +1,23 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إمساكية رمضان 1448</title><meta name="description" content="إمساكية رمضان 1448"><style>*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Tahoma,'Noto Sans Arabic',Arial,sans-serif;background:#f4f6f8;color:#1b2a33;line-height:1.8}
+header{background:#5b3a8c;color:#fff;padding:14px 20px}header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.2rem}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:10px 20px;background:#fff;border-bottom:1px solid #dde}nav a{color:#5b3a8c;text-decoration:none;padding:4px 10px;border-radius:8px;font-size:.95rem}nav a:hover{background:#eef}
+main{max-width:820px;margin:20px auto;padding:0 16px}h1{margin:.3em 0}.card{background:#fff;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 1px 4px #0001}
+label{display:block;margin:10px 0 4px;font-weight:600}input,select,textarea,button{font:inherit;padding:10px;border:1px solid #bcc;border-radius:10px;width:100%}textarea{min-height:90px}
+button{background:#5b3a8c;color:#fff;border:0;cursor:pointer;font-weight:700;margin-top:12px}button.sec{background:#fff;color:#5b3a8c;border:1px solid #5b3a8c}
+.res{background:#eef7f0;border-radius:12px;padding:12px;margin-top:12px;font-size:1.1rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tile{display:block;background:#fff;border-radius:14px;padding:16px;text-decoration:none;color:inherit;box-shadow:0 1px 4px #0001}.tile b{color:#5b3a8c;display:block;font-size:1.1rem}
+table{width:100%;border-collapse:collapse;background:#fff}td,th{border:1px solid #dde;padding:6px 8px;text-align:center}th{background:#eef}
+footer{text-align:center;color:#667;padding:24px 12px;font-size:.9rem}.note{color:#667;font-size:.9rem}.cta{background:#fff8e1;border:1px solid #f1d98a;border-radius:12px;padding:12px;margin:16px 0}
+@media print{header,nav,footer,.noprint{display:none!important}body{background:#fff}.card{box-shadow:none}}</style></head><body>
+<header><a href="index.html">رمضان بالعربي</a></header><nav><a href="index.html">الرئيسية</a><a href="imsakia.html">إمساكية رمضان 1448</a><a href="zakat.html">حاسبة الزكاة</a><a href="duas.html">أدعية رمضان</a></nav><main><h1>إمساكية رمضان 1448</h1><div class="card noprint"><label>المدينة</label><select id="c" onchange="ld()">
+<option value="Cairo">القاهرة</option><option value="Giza">الجيزة</option><option value="Alexandria">الإسكندرية</option><option value="Mansoura">المنصورة</option><option value="Tanta">طنطا</option><option value="Zagazig">الزقازيق</option><option value="Port Said">بورسعيد</option><option value="Suez">السويس</option><option value="Ismailia">الإسماعيلية</option><option value="Fayoum">الفيوم</option><option value="Beni Suef">بني سويف</option><option value="Minya">المنيا</option><option value="Asyut">أسيوط</option><option value="Sohag">سوهاج</option><option value="Qena">قنا</option><option value="Luxor">الأقصر</option><option value="Aswan">أسوان</option></select>
+<button class="sec" type="button" onclick="window.print()">طباعة / حفظ PDF</button></div>
+<p id="s" class="note">جاري التحميل...</p><table id="t"><thead><tr><th>اليوم</th><th>التاريخ</th><th>الإمساك</th><th>الفجر</th><th>المغرب (الإفطار)</th></tr></thead><tbody></tbody></table>
+<p class="note">المواعيد محسوبة بطريقة الهيئة المصرية العامة للمساحة. الفروق البسيطة بين الأحياء ممكنة، فخد بالاحتياط.</p></main>
+<footer><div>مواعيد الصلاة من <a href='https://aladhan.com'>AlAdhan.com</a></div><div>الأدوات بتشتغل كلها على جهازك ومفيش بيانات بتتبعت لأي مكان.</div></footer><script>
+const $=i=>document.getElementById(i);const cl=s=>s.split(' ')[0];
+async function ld(){$('s').textContent='جاري التحميل...';try{const j=await (await fetch('https://api.aladhan.com/v1/hijriCalendarByCity/1448/9?country=Egypt&method=5&city='+encodeURIComponent($('c').value))).json();
+$('t').querySelector('tbody').innerHTML=j.data.map(x=>'<tr><td>'+x.date.hijri.day+'</td><td>'+x.date.hijri.weekday.ar+' '+x.date.gregorian.date.replace(/-/g,'/')+'</td><td>'+cl(x.timings.Imsak)+'</td><td>'+cl(x.timings.Fajr)+'</td><td>'+cl(x.timings.Maghrib)+'</td></tr>').join('');$('s').textContent='';}catch(e){$('s').textContent='تعذر تحميل المواعيد دلوقتي.'}}
+ld();
+</script></body></html>
